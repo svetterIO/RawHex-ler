@@ -62,8 +62,6 @@ public class RawHexlerEntensionProvidedEditor implements ExtensionProvidedHttpRe
 
     }
 
-
-
     private JPopupMenu createPopupMenu() {
         JPopupMenu popupMenu = new JPopupMenu();
 
@@ -112,7 +110,6 @@ public class RawHexlerEntensionProvidedEditor implements ExtensionProvidedHttpRe
         });
         popupMenu.add(refreshFormat);
 
-
         menuItemAddFile = new JMenuItem("Paste from hex File");
         menuItemAddFile.addActionListener(e -> {
             // Always invoke GUI code on the EDT for safety in Burp
@@ -138,12 +135,8 @@ public class RawHexlerEntensionProvidedEditor implements ExtensionProvidedHttpRe
         });
         popupMenu.add(pasteClipboard);
 
-
-
         return popupMenu;
     }
-
-
 
     @Override
     public HttpRequest getRequest() {
@@ -210,10 +203,6 @@ public class RawHexlerEntensionProvidedEditor implements ExtensionProvidedHttpRe
     public boolean isModified() {
         return dirtyCheck || rawEditor.isModified();
     }
-
-
-
-
 
     private void save() {
         byte[] bytes;
@@ -314,11 +303,6 @@ public class RawHexlerEntensionProvidedEditor implements ExtensionProvidedHttpRe
         this.refreshEditor();
     }
 
-
-
-
-
-
     private void refreshEditor(){
         String hexRepresentation;
         if(rawHexlerHttpEditorProvider.isRequestMode()){
@@ -340,7 +324,6 @@ public class RawHexlerEntensionProvidedEditor implements ExtensionProvidedHttpRe
         this.rawEditor.setContents(output);
         this.rawEditor.uiComponent();
     }
-
 
     // Helper method to convert hex string to byte array for RawHexler formatted content
     private byte[] hexToBytes(String hexString) {
@@ -393,7 +376,6 @@ public class RawHexlerEntensionProvidedEditor implements ExtensionProvidedHttpRe
         return byteArray;
     }
 
-
     private static String bytesToHexClip(byte[] data) {
         StringBuilder sb = new StringBuilder(data.length * 3 - 1);  // “ff ” per byte
         for (int i = 0; i < data.length; i++) {
@@ -402,7 +384,6 @@ public class RawHexlerEntensionProvidedEditor implements ExtensionProvidedHttpRe
         }
         return sb.toString();
     }
-
 
     // Helper method to convert byte array to hex string for RawHexler formatted content
     private String bytesToHex(byte[] bytes) {
@@ -454,4 +435,3 @@ public class RawHexlerEntensionProvidedEditor implements ExtensionProvidedHttpRe
         return hexString.toString();
     }
 }
-
